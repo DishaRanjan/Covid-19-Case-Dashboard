@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Data Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>COVID-19 Data Dashboard</h1>
+            <p>Comprehensive analysis and visualization of COVID-19 cases worldwide</p>
+        </header>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="csvFile" class="file-upload-label">
+                    <span class="upload-text">Upload CSV File</span>
+                    <input type="file" id="csvFile" accept=".csv" class="file-input">
+                </label>
+                <div class="file-info" id="fileInfo"></div>
+            </div>
+
+            <div class="control-group">
+                <label for="startDate">Start Date:</label>
+                <input type="date" id="startDate" class="date-input">
+            </div>
+
+            <div class="control-group">
+                <label for="endDate">End Date:</label>
+                <input type="date" id="endDate" class="date-input">
+            </div>
+
+            <div class="control-group">
+                <label for="countrySelect">Select Countries:</label>
+                <div class="multi-select-container">
+                    <div class="multi-select-header" id="countrySelectHeader">
+                        <span>All Countries</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="multi-select-options" id="countryOptions"></div>
+                </div>
+            </div>
+
+            <button id="refreshData" class="refresh-btn">
+                <span class="refresh-icon">🔄</span>
+                Refresh Dashboard
+            </button>
+        </div>
+
+        <div class="stats-panel" id="statsPanel">
+            <div class="stat-card">
+                <h3>Total Cases</h3>
+                <div class="stat-value" id="totalCases">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Deaths</h3>
+                <div class="stat-value" id="totalDeaths">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Recovered</h3>
+                <div class="stat-value" id="totalRecovered">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Recovery Rate</h3>
+                <div class="stat-value" id="recoveryRate">-</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3>Daily COVID-19 Cases Over Time</h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Total Cases by Country (Top 15)</h3>
+                <canvas id="barChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3>Recovery vs Death Rates</h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+        </div>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+            <p>Processing data...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
